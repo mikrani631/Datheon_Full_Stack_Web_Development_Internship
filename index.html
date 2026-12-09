@@ -3,217 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Aarju Mikrani | Developer Portfolio</title>
-
-    <meta name="description" content="Aarju Mikrani - BCA Student and Aspiring Full Stack Developer">
-
+    <title>Weather Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- Navigation -->
-    <header>
-        <nav class="navbar">
+    <div class="weather-app">
 
-            <a href="#home" class="logo">Aarju<span>.</span></a>
+        <header>
+            <h1>Weather Dashboard</h1>
+            <p>Discover weather around the world</p>
+        </header>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-
-            <div class="nav-buttons">
-                <button id="themeBtn" aria-label="Change theme">🌙</button>
-                <button id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="search-box">
+            <div class="search-wrapper">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search any city worldwide..."
+                    autocomplete="off"
+                >
+                <div id="suggestions" class="suggestions hidden"></div>
             </div>
 
-        </nav>
-    </header>
+            <button id="searchBtn">Search</button>
+        </div>
 
-    <main>
+        <p id="message"></p>
 
-        <!-- Home Section -->
-        <section id="home" class="hero">
+        <div id="loader" class="loader hidden"></div>
 
-            <div class="hero-content">
+        <main id="weatherContent" class="hidden">
 
-                <p class="welcome">WELCOME TO MY PORTFOLIO</p>
-
-                <h1>Hi, I'm <span>Aarju Mikrani</span></h1>
-
-                <h2>Aspiring Full Stack Developer</h2>
-
-                <p class="intro">
-                    I am a BCA student passionate about web development.
-                    I enjoy learning new technologies and building
-                    modern, creative and responsive websites.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn">View My Work</a>
-                    <a href="#contact" class="btn secondary">Contact Me</a>
+            <section class="current-weather">
+                <div>
+                    <p class="small-label">CURRENT WEATHER</p>
+                    <h2 id="cityName">City</h2>
+                    <p id="localTime">Local time</p>
+                    <h1 id="temperature">--°C</h1>
+                    <p id="condition">Weather condition</p>
                 </div>
 
-                <div class="social-links">
-                    <a href="https://github.com/mikrani631"
-   target="_blank"
-   rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/aarjukhatoon/"
-   target="_blank"
-   rel="noopener noreferrer">LinkedIn</a>
+                <img id="weatherIcon" src="" alt="Weather icon">
+            </section>
+
+            <section class="weather-details">
+
+                <div class="detail-card">
+                    <h3>Humidity</h3>
+                    <p id="humidity">--%</p>
                 </div>
 
-            </div>
-
-            <div class="hero-image">
-                <img src="profile.jpeg" alt="Aarju Mikrani">
-            </div>
-
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="section">
-
-            <p class="section-subtitle">GET TO KNOW ME</p>
-
-            <h2>About <span>Me</span></h2>
-
-            <div class="about-content">
-
-                <p>
-                    Hello! I am Aarju Mikrani, a Bachelor of Computer
-                    Applications (BCA) student from Nepal.
-
-                    I am interested in frontend and full stack
-                    development. I enjoy creating websites, solving
-                    problems and learning new programming technologies.
-
-                    My goal is to become a professional software
-                    developer and work on real-world projects.
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="section">
-
-            <p class="section-subtitle">WHAT I KNOW</p>
-
-            <h2>My <span>Skills</span></h2>
-
-            <div class="skills-list">
-
-                <div class="skill">HTML</div>
-                <div class="skill">CSS</div>
-                <div class="skill">JavaScript</div>
-                <div class="skill">Java</div>
-                <div class="skill">C#</div>
-                <div class="skill">PHP</div>
-                <div class="skill">Canva</div>
-                <div class="skill">SQL</div>
-
-            </div>
-
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section">
-
-            <p class="section-subtitle">MY RECENT WORK</p>
-
-            <h2>My <span>Projects</span></h2>
-
-            <div class="projects-container">
-
-                <div class="project-card">
-                    <div class="project-icon">💻</div>
-                    <h3>Developer Portfolio</h3>
-                    <p>
-                        A responsive personal portfolio website
-                        created using HTML, CSS and JavaScript.
-                    </p>
-                    <span class="project-tech">HTML • CSS • JavaScript</span>
+                <div class="detail-card">
+                    <h3>Wind Speed</h3>
+                    <p id="wind">-- km/h</p>
                 </div>
 
-                <div class="project-card">
-                    <div class="project-icon">🎓</div>
-                     <h3>E-commerce Clothing Store</h3>
-    <p>
-        Developed an online clothing store using WordPress
-        where customers can browse clothing products
-        and explore an online shopping experience.
-    </p>
-    <span class="project-tech">WordPress • WooCommerce</span>
+                <div class="detail-card">
+                    <h3>Pressure</h3>
+                    <p id="pressure">-- mb</p>
                 </div>
 
-                <div class="project-card">
-                    <div class="project-icon">🌐</div>
-                    <h3>Online Food Ordering System</h3>
-    <p>
-        An online food ordering website where users
-        can explore food items and order their favourite food.
-    </p>
-    <span class="project-tech">Web Development • Database</span>
-                </div>
+            </section>
 
-            </div>
+            <section class="forecast-section">
+                <h2>5-Day Forecast</h2>
+                <div id="forecast" class="forecast-grid"></div>
+            </section>
 
-        </section>
+        </main>
 
-        <!-- Ressum Section -->
-        <section id="ressum" class="section">
+        <footer>
+            <p>Weather Dashboard | Powered by WeatherAPI</p>
+        </footer>
 
-            <p class="section-subtitle">MY QUALIFICATIONS</p>
-
-            <h2>My <span>Ressum</span></h2>
-
-            <p>
-                Interested in knowing more about my education,
-                skills and qualifications?
-            </p>
-
-            <a href="ressum.pdf" download class="btn ressum-btn">
-                Download Ressum
-            </a>
-
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section">
-
-            <p class="section-subtitle">LET'S CONNECT</p>
-
-            <h2>Contact <span>Me</span></h2>
-
-            <div class="contact-card">
-
-                <p><strong>Email:</strong> aarjukhatoon53@gmail.com</p>
-                <p><strong>Location:</strong> Nepal</p>
-
-                <a href="mailto:aarjukhatoon53@gmail.com" class="btn">
-                    Send Me an Email
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Aarju Mikrani. All Rights Reserved.</p>
-        <p>Designed with ❤️ by Aarju</p>
-    </footer>
+    </div>
 
     <script src="script.js"></script>
-
 </body>
 </html>
